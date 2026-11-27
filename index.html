@@ -793,8 +793,9 @@ function summary() {
 }
 $('sendHim').onclick = () => {
   const t = summary();
-  try { navigator.clipboard && navigator.clipboard.writeText(t); } catch (e) { }   // страховка: ответы всегда копируются
-  if (CONFIG.tg) { window.open('https://t.me/' + CONFIG.tg + '?text=' + encodeURIComponent(t), '_blank'); $('endNote').textContent = 'Открыла Telegram. Если текста там нет, он уже скопирован: просто вставь и отправь.'; }
+  let copied = false;
+  try { navigator.clipboard && navigator.clipboard.writeText(t); copied = true; } catch (e) { }   // ответы копируются; в адрес ссылки их не кладём (слишком длинно, и это чужие серверы)
+  if (CONFIG.tg) { window.open('https://t.me/' + CONFIG.tg, '_blank'); $('endNote').textContent = copied ? 'Ответы скопированы. В открывшемся чате вставь их (Cmd+V или Ctrl+V) и отправь.' : 'Не получилось скопировать автоматически. Выдели и скопируй ответы выше вручную.'; }
   else $('endNote').textContent = 'Скопировано. Вставь ему в чат.';
 };
 
