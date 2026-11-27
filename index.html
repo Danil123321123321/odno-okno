@@ -793,8 +793,9 @@ function summary() {
 }
 $('sendHim').onclick = () => {
   const t = summary();
-  if (CONFIG.tg) { window.open('https://t.me/' + CONFIG.tg + '?text=' + encodeURIComponent(t), '_blank'); $('endNote').textContent = 'Открыл Telegram. Нажми «отправить».'; }
-  else { navigator.clipboard && navigator.clipboard.writeText(t); $('endNote').textContent = 'Скопировано. Вставь ему в чат.'; }
+  try { navigator.clipboard && navigator.clipboard.writeText(t); } catch (e) { }   // страховка: ответы всегда копируются
+  if (CONFIG.tg) { window.open('https://t.me/' + CONFIG.tg + '?text=' + encodeURIComponent(t), '_blank'); $('endNote').textContent = 'Открыла Telegram. Если текста там нет, он уже скопирован: просто вставь и отправь.'; }
+  else $('endNote').textContent = 'Скопировано. Вставь ему в чат.';
 };
 
 /* ====================================================================
